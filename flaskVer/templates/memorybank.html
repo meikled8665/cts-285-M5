@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Memory Bank | DataMan{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <p class="eyebrow">Saved practice</p>
+  <h1>Memory Bank</h1>
+  <p>Save problems here so you can practice them again.</p>
+</section>
+
+<section class="panel">
+  <div class="section-heading">
+    <div>
+      <h2>Saved problems</h2>
+      <p class="muted">Add a problem ID, remove an item, or start a practice round.</p>
+    </div>
+    <div class="button-row">
+      <button class="button" type="button">Add Problem</button>
+      <button class="button button-secondary" type="button">Remove Problem</button>
+      <button class="button button-secondary" type="button">Practice Problems</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Problem</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="empty-state" colspan="2">No data to display</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Parent Dashboard | DataMan{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <p class="eyebrow">Progress</p>
+  <h1>Parent Dashboard</h1>
+  <p>A quick overview of recent practice results.</p>
+</section>
+
+<section class="panel">
+  <h2>Latest activity</h2>
+  <p class="empty-state">No data to display</p>
+</section>
+
+<section class="stats-grid" aria-label="Practice statistics">
+  <article class="stat-card">
+    <h2>Current average</h2>
+    <p class="stat-value">—</p>
+  </article>
+  <article class="stat-card">
+    <h2>Average time</h2>
+    <p class="stat-value">—</p>
+  </article>
+  <article class="stat-card">
+    <h2>Latest score</h2>
+    <p class="stat-value">—</p>
+  </article>
+  <article class="stat-card">
+    <h2>Latest time</h2>
+    <p class="stat-value">—</p>
+  </article>
+</section>
+{% endblock %}
