@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}DataMan{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('home_page') }}">DataMan</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="{% if active_page == 'home' %}is-active{% endif %}"
+         href="{{ url_for('home_page') }}">Home</a>
+      <a class="{% if active_page == 'dataman' %}is-active{% endif %}"
+         href="{{ url_for('dataman_page') }}">Dataman</a>
+      <a class="{% if active_page == 'dashboard' %}is-active{% endif %}"
+         href="{{ url_for('dashboard_page') }}">Parent Dashboard</a>
+      <a class="{% if active_page == 'memorybank' %}is-active{% endif %}"
+         href="{{ url_for('memorybank_page') }}">Memory Bank</a>
+    </nav>
+  </header>
+
+  <main class="page-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app-actions.js') }}"></script>
+</body>
+</html>

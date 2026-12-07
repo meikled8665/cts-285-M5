@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Home | DataMan{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <p class="eyebrow">Learning tools</p>
+  <h1>Welcome to DataMan</h1>
+  <p>Choose a tool to practice, review saved problems, or check your progress.</p>
+</section>
+
+<section class="card-grid" aria-label="DataMan pages">
+  <a class="card" href="{{ url_for('dataman_page') }}">
+    <h2>Dataman</h2>
+    <p>Open the practice tools and calculator.</p>
+    <span class="card-link">Open tools <span aria-hidden="true">→</span></span>
+  </a>
+  <a class="card" href="{{ url_for('dashboard_page') }}">
+    <h2>Parent Dashboard</h2>
+    <p>Review recent scores and practice time.</p>
+    <span class="card-link">View dashboard <span aria-hidden="true">→</span></span>
+  </a>
+  <a class="card" href="{{ url_for('memorybank_page') }}">
+    <h2>Memory Bank</h2>
+    <p>Keep a list of problems to practice again.</p>
+    <span class="card-link">Open memory bank <span aria-hidden="true">→</span></span>
+  </a>
+</section>
+{% endblock %}
