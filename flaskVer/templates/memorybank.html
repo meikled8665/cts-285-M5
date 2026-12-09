@@ -6,19 +6,20 @@
 <section class="page-heading">
   <p class="eyebrow">Saved practice</p>
   <h1>Memory Bank</h1>
-  <p>Save problems here so you can practice them again.</p>
+  <p>Save problems here so you can practice them again. Sign in to manage your saved problems.</p>
 </section>
 
 <section class="panel">
   <div class="section-heading">
     <div>
       <h2>Saved problems</h2>
-      <p class="muted">Add a problem ID, remove an item, or start a practice round.</p>
+      <p class="muted">Add or remove problems, or practice the full bank from Dataman.</p>
     </div>
     <div class="button-row">
-      <button class="button" type="button">Add Problem</button>
-      <button class="button button-secondary" type="button">Remove Problem</button>
-      <button class="button button-secondary" type="button">Practice Problems</button>
+      <button class="button" type="button" data-action="memory-add">Add Problem</button>
+      <button class="button button-secondary" type="button" data-action="memory-remove">Remove Problem</button>
+      <a class="button button-secondary" href="{{ url_for('memorybank_results_page') }}">Practice Results</a>
+      <a class="button button-secondary" href="{{ url_for('dataman_page') }}">Practice on Calculator</a>
     </div>
   </div>
 
@@ -31,9 +32,18 @@
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td class="empty-state" colspan="2">No data to display</td>
-        </tr>
+        {% if bank %}
+          {% for item in bank %}
+            <tr>
+              <td>{{ item.num }}</td>
+              <td>{{ item.problem }} <span class="muted">(ID: {{ item.id }})</span></td>
+            </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td class="empty-state" colspan="2">No data to display</td>
+          </tr>
+        {% endif %}
       </tbody>
     </table>
   </div>

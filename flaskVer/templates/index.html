@@ -10,6 +10,11 @@
 </section>
 
 <section class="card-grid" aria-label="DataMan pages">
+  <a class="card" href="{{ url_for('settings_page') }}">
+    <h2>Settings and sign in</h2>
+    <p>Sign in, customize your theme, and manage your saved data.</p>
+    <span class="card-link">Open settings <span aria-hidden="true">→</span></span>
+  </a>
   <a class="card" href="{{ url_for('dataman_page') }}">
     <h2>Dataman</h2>
     <p>Open the practice tools and calculator.</p>

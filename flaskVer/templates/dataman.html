@@ -5,48 +5,69 @@
 {% block content %}
 <section class="page-heading">
   <p class="eyebrow">Practice</p>
-  <h1>Choose a tool</h1>
-  <p>Practice arithmetic, guess a number, or revisit saved problems.</p>
-</section>
-
-<section class="card-grid tool-grid" aria-label="Practice tools">
-  <article class="card">
-    <h2>Answer Checker</h2>
-    <p>Solve a generated arithmetic problem.</p>
-    <button class="button" type="button">Checker</button>
-  </article>
-  <article class="card">
-    <h2>Number Guesser</h2>
-    <p>Guess the number by narrowing the range.</p>
-    <button class="button" type="button">Guesser</button>
-  </article>
-  <a class="card" href="{{ url_for('memorybank_page') }}">
-    <h2>Memory Bank</h2>
-    <p>Practice problems you have saved.</p>
-    <span class="card-link">Open memory bank <span aria-hidden="true">→</span></span>
-  </a>
+  <h1>Dataman Calculator</h1>
+  <p>
+    Type directly into the calculator, or use the keypad. Press = or Enter to submit.
+    For division practice, enter the quotient and remainder as 3 R 2.
+  </p>
 </section>
 
 <section class="panel calculator" aria-labelledby="calculator-title">
   <div class="section-heading">
     <div>
-      <p class="eyebrow">Quick tool</p>
-      <h2 id="calculator-title">Calculator</h2>
+      <p class="eyebrow">Calculator and practice</p>
+      <h2 id="calculator-title">Dataman</h2>
     </div>
   </div>
-  <output class="calculator-screen" aria-label="Calculator display">0</output>
-  <div class="calculator-keys" aria-label="Calculator keys">
+
+  <div class="calculator-display">
+    <output class="calculator-screen" aria-label="Calculator status" aria-live="polite"></output>
+    <input
+      class="calculator-entry"
+      id="calculator-entry"
+      type="text"
+      inputmode="decimal"
+      autocomplete="off"
+      autocapitalize="off"
+      aria-label="Calculator input"
+      autofocus
+    >
+  </div>
+  <div class="button-row calculator-mode-buttons" aria-label="Calculator modes">
+    <button class="button button-secondary" type="button" data-mode="calculator" aria-pressed="true">Calculator</button>
+    <button class="button button-secondary" type="button" data-mode="checker" aria-pressed="false">Checker</button>
+    <button class="button button-secondary" type="button" data-mode="guesser" aria-pressed="false">Guesser</button>
+    <button class="button button-secondary" type="button" data-mode="memory" aria-pressed="false">Practice Problems</button>
+  </div>
+  <div class="calculator-keys" aria-label="Calculator keypad">
     <div class="calculator-number-keys" aria-label="Numbers">
       {% for key in ["7", "8", "9", "4", "5", "6", "1", "2", "3", "0"] %}
-        <button class="button button-secondary" type="button">{{ key }}</button>
+        <button class="button button-secondary" type="button" data-key="{{ key }}">{{ key }}</button>
       {% endfor %}
     </div>
     <div class="calculator-operator-keys" aria-label="Operators">
       {% for key in ["÷", "×", "-", "+"] %}
-        <button class="button button-secondary" type="button">{{ key }}</button>
+        <button class="button button-secondary" type="button" data-key="{{ key }}">{{ key }}</button>
       {% endfor %}
     </div>
-    <button class="button button-secondary calculator-equals" type="button">=</button>
+    <button class="button button-secondary calculator-clear" type="button" data-key="C">C</button>
+    <button class="button button-secondary calculator-decimal" type="button" data-key=".">.</button>
+    <button
+      class="button button-secondary calculator-remainder"
+      id="remainder-key"
+      type="button"
+      data-key="R"
+      hidden
+    >R</button>
+    <button class="button button-secondary calculator-equals" type="button" data-key="=">=</button>
+  </div>
+  <div class="calculator-meta">
+    <p class="practice-progress" id="practice-progress" aria-live="polite" hidden>
+      <output id="practice-progress-value"></output>
+    </p>
+    <p class="problem-id" id="problem-id" aria-live="polite" hidden>
+      Problem ID: <output id="problem-id-value"></output>
+    </p>
   </div>
 </section>
 {% endblock %}

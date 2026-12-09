@@ -1,8 +1,8 @@
 :root {
   color-scheme: light;
-  font-family: Arial, Helvetica, sans-serif;
-  color: #172033;
-  background: #f4f6fb;
+  font-family: var(--font-family, Arial, Helvetica, sans-serif);
+  color: var(--color-font, #172033);
+  background: var(--color-page-bg, #f4f6fb);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 
@@ -181,6 +181,105 @@ a.card:hover {
   margin-top: 24px;
 }
 
+.profile-form-panel form {
+  display: grid;
+  max-width: 480px;
+  gap: 12px;
+}
+
+.profile-form-panel label {
+  font-weight: 700;
+}
+
+.profile-form-panel input {
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  font: inherit;
+}
+
+.profile-form-panel input:focus {
+  border-color: var(--color-primary);
+  outline: 2px solid rgb(49 87 200 / 18%);
+}
+
+.profile-form-panel .button {
+  justify-self: start;
+}
+
+.form-error {
+  margin: 0;
+  color: #a32121;
+}
+
+.profile-result {
+  max-width: 560px;
+}
+
+.profile-result .calculator-screen {
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.settings-panel {
+  margin-bottom: 20px;
+}
+
+.settings-form {
+  display: grid;
+  gap: 16px;
+}
+
+.settings-form select {
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+}
+
+.theme-color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+}
+
+.theme-color-field {
+  display: grid;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.theme-color-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: var(--color-surface);
+}
+
+.confirmation-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 14px 0;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.button-danger {
+  border-color: #a32121;
+  background: #a32121;
+}
+
+.profile-id {
+  overflow-wrap: anywhere;
+}
+
 .section-heading {
   display: flex;
   align-items: flex-start;
@@ -210,6 +309,98 @@ a.card:hover {
   font-size: 1.25rem;
   font-variant-numeric: tabular-nums;
   text-align: right;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.calculator-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 60px;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: #f8f9fc;
+  color: #172033;
+}
+
+.calculator-display:focus-within {
+  outline: 3px solid color-mix(in srgb, var(--color-primary) 40%, transparent);
+  outline-offset: 2px;
+}
+
+.calculator-display .calculator-screen {
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calculator-entry {
+  flex: 1 1 4em;
+  width: 4em;
+  min-width: 4em;
+  min-height: 1.8em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #172033;
+  font: inherit;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.calculator-entry:focus {
+  outline: 0;
+}
+
+.calculator-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 12px 0 0;
+}
+
+.calculator-meta p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.practice-progress {
+  text-align: left;
+}
+
+.problem-id {
+  margin-left: auto;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.calculator-mode-buttons {
+  margin-bottom: 14px;
+}
+
+.calculator-mode-buttons [aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
 }
 
 .calculator-keys {
@@ -241,6 +432,25 @@ a.card:hover {
 .calculator-equals {
   grid-column: 4;
   grid-row: 2;
+}
+
+.calculator-clear {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.calculator-decimal {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.calculator-remainder {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.calculator-remainder[hidden] {
+  display: none;
 }
 
 .stat-card h2 {

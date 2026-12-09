@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Memory Bank Results | DataMan{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <p class="eyebrow">Saved practice</p>
+  <h1>Memory Bank Practice Results</h1>
+  <p>Completed practice sets, newest first.</p>
+  {% if not signed_in %}
+    <p class="muted">Sign in on the <a href="{{ url_for('settings_page') }}">Settings page</a> to save and review practice sets.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <div class="section-heading">
+    <h2>All practice sets</h2>
+    <a class="button button-secondary" href="{{ url_for('memorybank_page') }}">Back to Memory Bank</a>
+  </div>
+  {% if practice_sets %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Set</th>
+            <th scope="col">Date and time (UTC)</th>
+            <th scope="col">Score</th>
+            <th scope="col">Accuracy</th>
+            <th scope="col">Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for practice_set in practice_sets %}
+            <tr>
+              <td>#{{ practice_set.num }}</td>
+              <td>{{ practice_set.created_at|replace("T", " ")|replace("+00:00", "") }}</td>
+              <td>{{ practice_set.correct }} / {{ practice_set.answered }}</td>
+              <td>{{ "%.0f"|format(practice_set.accuracy * 100) }}%</td>
+              <td>{{ "%.1f"|format(practice_set.time) }} s</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="empty-state">No completed Memory Bank practice sets yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

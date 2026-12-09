@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}DataMan{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <style>
+    :root {
+      --font-family: {{ active_theme.fonts | join(', ') }};
+      --color-primary: {{ active_theme.colors["color-primary"] }};
+      --color-primary-dark: {{ active_theme.colors["color-primary-dark"] }};
+      --color-border: {{ active_theme.colors["color-border"] }};
+      --color-muted: {{ active_theme.colors["color-muted"] }};
+      --color-surface: {{ active_theme.colors["color-surface"] }};
+      --color-font: {{ active_theme.colors["font"] }};
+      --color-page-bg: {{ active_theme.colors["bg"] }};
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -12,6 +24,8 @@
     <nav class="site-nav" aria-label="Main navigation">
       <a class="{% if active_page == 'home' %}is-active{% endif %}"
          href="{{ url_for('home_page') }}">Home</a>
+      <a class="{% if active_page == 'settings' %}is-active{% endif %}"
+         href="{{ url_for('settings_page') }}">Settings</a>
       <a class="{% if active_page == 'dataman' %}is-active{% endif %}"
          href="{{ url_for('dataman_page') }}">Dataman</a>
       <a class="{% if active_page == 'dashboard' %}is-active{% endif %}"

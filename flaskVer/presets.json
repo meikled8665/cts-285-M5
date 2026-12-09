@@ -1,0 +1,55 @@
+{
+    "default": {
+        "colors": {
+            "color-primary": "#3157c8",
+            "color-primary-dark": "#2444a5",
+            "color-border": "#dce2ee",
+            "color-muted": "#63708a",
+            "color-surface": "#fff",
+            "font": "#172033",
+            "bg": "#f4f6fb"
+        },
+        "bgimg": null,
+        "fonts": ["Arial", "Helvetica", "sans-serif"]
+    },
+    "red": {
+        "colors": {
+            "color-primary": "#be0000",
+            "color-primary-dark": "#9b0000",
+            "color-border": "#ffffff",
+            "color-muted": "#ffa0a0",
+            "color-surface": "#4b0000",
+            "font": "#ffffff",
+            "bg": "#780f0f"
+        },
+        "bgimg": null,
+        "fonts": ["Arial", "Helvetica", "sans-serif"]
+    },
+    "purple": {
+      "preset": "custom",
+      "colors": {
+        "color-primary": "#8c00ff",
+        "color-primary-dark": "#32008c",
+        "color-border": "#ffffff",
+        "color-muted": "#ff8cfa",
+        "color-surface": "#320064",
+        "font": "#ffffff",
+        "bg": "#7300b4"
+      },
+      "custom_colors": {
+        "color-primary": "#8c00ff",
+        "color-primary-dark": "#32008c",
+        "color-border": "#ffffff",
+        "color-muted": "#ff8cfa",
+        "color-surface": "#320064",
+        "font": "#ffffff",
+        "bg": "#7300b4"
+      },
+      "bgimg": null,
+      "fonts": [
+        "Verdana",
+        "Geneva",
+        "sans-serif"
+      ]
+    }
+}

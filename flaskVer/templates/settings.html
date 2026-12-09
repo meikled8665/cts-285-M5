@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Settings | DataMan{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <p class="eyebrow">Account</p>
+  {% if profile %}
+    <h1>Settings</h1>
+    <p>Signed in as {{ profile.name }}.</p>
+  {% else %}
+    <h1>Sign in</h1>
+    <p>Enter your name to return to your profile. A new profile is created if the name is not found.</p>
+  {% endif %}
+  {% if notice %}
+    <p class="notice" role="status">{{ notice }}</p>
+  {% endif %}
+  {% if error %}
+    <p class="form-error" role="alert">{{ error }}</p>
+  {% endif %}
+</section>
+
+{% if profile %}
+  <section class="panel settings-panel">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Your profile</p>
+        <h2>{{ profile.name }}</h2>
+      </div>
+      <form action="{{ url_for('settings_page') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="action" value="logout">
+        <button class="button button-secondary" type="submit">Sign out</button>
+      </form>
+    </div>
+    <p class="muted">User ID</p>
+    <code class="profile-id">{{ userID }}</code>
+  </section>
+
+  <section class="panel settings-panel">
+    <h2>Theme</h2>
+    <p class="muted">Choose a preset or switch to your custom theme. Changes are saved to your profile.</p>
+    <form class="settings-form" action="{{ url_for('settings_page') }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="action" value="theme-preset">
+      <label class="theme-color-field" for="theme-preset">Theme preset</label>
+      <select id="theme-preset" name="preset">
+        {% for preset_name in theme_presets %}
+          <option value="{{ preset_name }}"
+                  {% if theme.preset == preset_name %}selected{% endif %}>
+            {{ preset_name|title }}
+          </option>
+        {% endfor %}
+        <option value="custom" {% if theme.preset == "custom" %}selected{% endif %}>
+          Custom theme
+        </option>
+      </select>
+      <button class="button" type="submit">Apply theme</button>
+    </form>
+
+    {% if theme.preset == "custom" %}
+    <p class="muted">Adjust the colors in your custom theme.</p>
+    <form class="settings-form" action="{{ url_for('settings_page') }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="action" value="theme">
+      <div class="theme-color-grid">
+        {% for color_name, label in theme_color_fields %}
+          <label class="theme-color-field" for="theme-{{ loop.index }}">
+            {{ label }}
+            <input id="theme-{{ loop.index }}" name="{{ color_name }}" type="color"
+                   value="{{ theme.colors[color_name] }}">
+          </label>
+        {% endfor %}
+      </div>
+      <button class="button" type="submit">Save theme</button>
+    </form>
+    {% endif %}
+  </section>
+
+  <section class="panel settings-panel">
+    <h2>Font</h2>
+    <p class="muted">Choose the font used throughout the app.</p>
+    <form class="settings-form" action="{{ url_for('settings_page') }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="action" value="theme-font">
+      <label class="theme-color-field" for="theme-font">Font family</label>
+      <select id="theme-font" name="font">
+        {% for font_name, font_stack in font_options.items() %}
+          <option value="{{ font_name }}"
+                  {% if theme.fonts == font_stack %}selected{% endif %}>
+            {{ font_name|replace("-", " ")|title }}
+          </option>
+        {% endfor %}
+      </select>
+      <button class="button" type="submit">Save font</button>
+    </form>
+  </section>
+
+  <section class="panel settings-panel">
+    <h2>Reset saved data</h2>
+    <p class="muted">Remove all saved problems and practice results. Your profile and theme will remain.</p>
+    <form action="{{ url_for('settings_page') }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="action" value="reset">
+      <label class="confirmation-label">
+        <input type="checkbox" name="confirm" value="yes" required>
+        I understand this permanently clears my saved data.
+      </label>
+      <button class="button button-danger" type="submit">Reset my data</button>
+    </form>
+  </section>
+
+  <section class="panel settings-panel">
+    <h2>Delete profile</h2>
+    <p class="muted">Permanently remove your profile, theme, and database.</p>
+    <form action="{{ url_for('settings_page') }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="action" value="delete">
+      <label class="confirmation-label">
+        <input type="checkbox" name="confirm" value="yes" required>
+        I understand this permanently deletes my profile and all its data.
+      </label>
+      <button class="button button-danger" type="submit">Delete my profile</button>
+    </form>
+  </section>
+{% else %}
+  <section class="panel profile-form-panel">
+    <form action="{{ url_for('settings_page') }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="action" value="login">
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" maxlength="100" autocomplete="name" required>
+      <button class="button" type="submit">Sign in or create profile</button>
+    </form>
+  </section>
+{% endif %}
+{% endblock %}
